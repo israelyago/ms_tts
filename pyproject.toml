@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ms-tts"
+version = "0.1.0"
+description = "A microservice that converts text to a stream of speech"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    "grpcio>=1.76.0",
+    "protobuf>=5.27.0",
+    "piper-tts>=1.3.0",
+    "python-dotenv>=1.2.1",
+    "structlog>=25.5.0",
+]
+
+[project.scripts]
+ms-tts = "mstts.main:main"
+
+[dependency-groups]
+dev = ["deptry>=0.24.0", "grpcio-tools>=1.76.0", "rich>=14.2.0"]
+
+[tool.deptry.per_rule_ignores]
+DEP003 = ["generated"]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]

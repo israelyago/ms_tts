@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package ms_tts;
+
+service TextToSpeech {
+  // Stream Opus-encoded audio chunks
+  rpc TTS (TTSRequest) returns (stream TTSChunk);
+}
+
+message TTSRequest {
+  string text = 1;
+}
+
+message TTSChunk {
+  // A chunk of Opus-encoded audio (usually Ogg Opus pages or raw frames)
+  bytes audio_opus = 1;
+
+  // Audio format info (sent once or repeated safely)
+  uint32 sample_rate = 2; // e.g. 48000
+  uint32 channels = 3;    // 1 = mono, 2 = stereo
+
+  // Optional: marks end of stream explicitly
+  bool is_final = 4;
+}
