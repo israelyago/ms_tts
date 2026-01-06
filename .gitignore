@@ -2,3 +2,5 @@
 models
 .venv
 .env
+audios
+**/*.egg-info
